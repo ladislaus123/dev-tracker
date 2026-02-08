@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - Developer Tracker{% endblock %}
+{% block content %}
+<h1>Admin Login</h1>
+<div class="card" style="max-width: 400px;">
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+    <form action="/admin/login" method="post">
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autofocus>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+</div>
+{% endblock %}

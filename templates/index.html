@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Home - Developer Tracker{% endblock %}
+{% block content %}
+<h1>Developer Tracker</h1>
+<div class="card">
+    <h2>Select Developer</h2>
+    {% if developers %}
+    <form action="/" method="get" id="devForm">
+        <div class="form-row">
+            <select id="devSelect" onchange="goToDeveloper(this.value)">
+                <option value="">-- Choose a developer --</option>
+                {% for dev in developers %}
+                <option value="{{ dev.id }}">{{ dev.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+    <script>
+        function goToDeveloper(id) {
+            if (id) window.location.href = "/developer/" + id;
+        }
+    </script>
+    {% else %}
+    <p>No developers registered yet. Ask your admin to add developers.</p>
+    {% endif %}
+</div>
+{% endblock %}

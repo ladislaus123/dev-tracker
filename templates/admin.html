@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - Developer Tracker{% endblock %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>Admin Panel</h1>
+    <a href="/admin/logout" class="btn btn-danger">Logout</a>
+</div>
+
+<div class="card">
+    <h2>Manage Developers</h2>
+    <form action="/admin/developers/add" method="post" style="margin-bottom: 1rem;">
+        <div class="form-row">
+            <input type="text" name="name" placeholder="Developer name" required>
+            <button type="submit" class="btn btn-primary" style="flex: 0 0 auto;">Add Developer</button>
+        </div>
+    </form>
+    {% if developers %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th style="width: 100px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dev in developers %}
+            <tr>
+                <td>{{ dev.name }}</td>
+                <td>
+                    <form action="/admin/developers/{{ dev.id }}/delete" method="post" style="margin:0;" onsubmit="return confirm('Delete {{ dev.name }} and all their tasks?');">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No developers yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Pending Tasks</h2>
+    {% if pending_tasks %}
+    <table>
+        <thead>
+            <tr>
+                <th>Developer</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Details</th>
+                <th>Validate</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in pending_tasks %}
+            <tr>
+                <td>{{ task.developer_name }}</td>
+                <td>{{ task.start_time }}</td>
+                <td>{{ task.end_time }}</td>
+                <td>{{ task.details }}</td>
+                <td>
+                    <form action="/admin/tasks/{{ task.id }}/validate" method="post" style="display:flex; gap:0.5rem; margin:0;">
+                        <input type="text" name="validated_by" placeholder="Your name" required style="width: 120px;">
+                        <button type="submit" class="btn btn-success" style="flex: 0 0 auto;">Validate</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No pending tasks to validate.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Download Report</h2>
+    <form action="/admin/report" method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="start_date">Start Date</label>
+                <input type="date" id="start_date" name="start_date" required>
+            </div>
+            <div class="form-group">
+                <label for="end_date">End Date</label>
+                <input type="date" id="end_date" name="end_date" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="flex: 0 0 auto; align-self: end; margin-bottom: 0.8rem;">Download PDF</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ developer.name }} - Developer Tracker{% endblock %}
+{% block content %}
+<h1>{{ developer.name }}</h1>
+
+<div class="card">
+    <h2>Log a Task</h2>
+    <form action="/developer/{{ developer.id }}/task" method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="start_time">Start Time</label>
+                <input type="datetime-local" id="start_time" name="start_time" required>
+            </div>
+            <div class="form-group">
+                <label for="end_time">End Time</label>
+                <input type="datetime-local" id="end_time" name="end_time" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="details">Task Details</label>
+            <textarea id="details" name="details" placeholder="Describe what you worked on..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Log Task</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Task History</h2>
+    {% if tasks %}
+    <table>
+        <thead>
+            <tr>
+                <th>Start</th>
+                <th>End</th>
+                <th>Details</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.start_time }}</td>
+                <td>{{ task.end_time }}</td>
+                <td>{{ task.details }}</td>
+                <td>
+                    {% if task.validated %}
+                        <span class="badge badge-validated">Validated by {{ task.validated_by }}</span>
+                    {% else %}
+                        <span class="badge badge-pending">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No tasks logged yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
